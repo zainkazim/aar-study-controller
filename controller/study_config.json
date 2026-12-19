@@ -1,0 +1,25 @@
+{
+    "_comment": "KIT configuration, STUDY_v2. Everything points inside <STUDY_DIR>. orders empty = the approved 36-person two-part order next to the scripts. The configured live template was repaired in place and verified on 2026-10-05 with required Height after Age; its IDs and QR workflow are unchanged.",
+    "database": "<STUDY_DIR>\\rt_database\\bs\\generated_databases\\mat\\STUDY_v2\\filters_rt_Sem_line_front_STUDY_v2_HPEQ.mat",
+    "_database_comment": "Full path of the official study database .mat on this PC. A production session refuses to start while this is empty.",
+    "orders": "",
+    "_orders_comment": "Empty = the approved 36-person two part order next to the scripts, Testdiscussion\\orders_2block\\orders_P0001-P0036.csv. Its P0001-P0030 prefix remains frozen; the four block orders stay comparison-only.",
+    "python": "<BINSIM_DIR>\\aarbinsim_env\\Scripts\\python.exe",
+    "log_root": "<STUDY_DIR>\\study",
+    "_log_root_comment": "Where the controller writes its study logs, the folder that holds logs/study. Leave empty to let both scripts find it the same way the controller does. Set it on the lab PC if AAR_STACK_ROOT is used for one and not the other.",
+    "open_links_in_browser": true,
+    "tablet_page": {
+        "enabled": true,
+        "port": 8765
+    },
+    "_tablet_page_comment": "While enabled, every form link goes to http://<lab PC IP>:8765/ on the tablet instead of a browser on this PC.",
+    "forms": {
+        "study_template_form_id": "1YDsmJJMLMA-BY2UYyPJiH9eIW3nI-6QxrOWGEDLuuCQ",
+        "practice_form_url": "https://docs.google.com/forms/d/e/<PRACTICE_FORM_ID>/viewform",
+        "mock_folder_id": "1y9uuHdknj2gGPdOw51dHalxar-FMn-px",
+        "production_folder_id": "1CdpWuUE6Ax2RIcnvHEwFFmEQOCu7sNl1",
+        "credentials_file": "",
+        "token_file": ""
+    },
+    "_forms_comment": "The configured template was repaired and verified through the Forms API on 2026-10-05: Age, required Height, Gender, Experience, 24 trials, and optional final comments. Keep the existing QR/forms IDs. credentials_file and token_file stay empty while credentials.json and token.json sit beside pretest_master.py."
+}
