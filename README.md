@@ -2,6 +2,26 @@
 
 This repository holds the code that ran the listening experiment of my M.Sc. thesis, *Investigating the Influence of Headphone Transparency on Perceptual Mismatch in Audio Augmented Reality* (TU Ilmenau, 2026). The thesis itself is not published here.
 
+## At a glance
+
+```mermaid
+flowchart LR
+  R[Make trial orders] --> C[Run the session]
+  C --> P[Listener hears and rates]
+  P --> M[Merge and check]
+  M --> T[Build tables]
+  T --> S[listening-test-stats]
+```
+
+| Step | Where |
+|---|---|
+| Make trial orders | `randomization/rand_2block.py` |
+| Run the session | `controller/pretest_master.py`, which starts `study2.py` |
+| Merge and check | `controller/pretest_merge.py`, `pretest_qc_report.py` |
+| Build tables | `data_preparation/` |
+
+A real session also needs the lab's renderer and room recordings, which are not included.
+
 ## The study in short
 Headphones used for audio augmented reality play virtual sound and also change how the real room reaches the ears. Earlier work showed that a virtual reverberation time that doesn't match the real room can be noticed without the scene becoming implausible. This study asked whether that response depends on the headphone.
 
