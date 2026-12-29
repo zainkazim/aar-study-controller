@@ -14,10 +14,10 @@
     },
     "_tablet_page_comment": "While enabled, every form link goes to http://<lab PC IP>:8765/ on the tablet instead of a browser on this PC.",
     "forms": {
-        "study_template_form_id": "1YDsmJJMLMA-BY2UYyPJiH9eIW3nI-6QxrOWGEDLuuCQ",
+        "study_template_form_id": "<STUDY_TEMPLATE_FORM_ID>",
         "practice_form_url": "https://docs.google.com/forms/d/e/<PRACTICE_FORM_ID>/viewform",
-        "mock_folder_id": "1y9uuHdknj2gGPdOw51dHalxar-FMn-px",
-        "production_folder_id": "1CdpWuUE6Ax2RIcnvHEwFFmEQOCu7sNl1",
+        "mock_folder_id": "<MOCK_FOLDER_ID>",
+        "production_folder_id": "<PRODUCTION_FOLDER_ID>",
         "credentials_file": "",
         "token_file": ""
     },

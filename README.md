@@ -52,7 +52,7 @@ python checks/qc_check.py
 ```
 The controller itself still needs the lab setup and its original folder layout.
 
-Paths to the lab machine are replaced by `<BINSIM_DIR>` and `<STUDY_DIR>`, and the form ID by `<PRACTICE_FORM_ID>`.
+Paths to the lab machine are replaced by `<BINSIM_DIR>` and `<STUDY_DIR>`, and the Google form and folder IDs by placeholders such as `<STUDY_TEMPLATE_FORM_ID>`.
 
 **Not included:** the binaural renderer (binsim rs) and the room impulse responses, which are existing lab tools and data; the session logs and ratings (personal data); the test signals.
 
