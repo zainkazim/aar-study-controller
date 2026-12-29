@@ -22,6 +22,16 @@ Headphones used for audio augmented reality play virtual sound and also change h
 | `checks/` | Mock-session and merge checks run before the real sessions |
 | `setup_record/orders_P0001-P0036.csv` | The trial orders used (pseudonymous IDs only) |
 
+## Running the checks
+The three checks run on any Windows computer, without audio, headphones or the renderer. They play whole mock sessions with invented answers and write only to `checks/_output/`.
+```
+pip install -r requirements.txt
+python checks/mock_session_check.py
+python checks/merge_check.py
+python checks/qc_check.py
+```
+The controller itself still needs the lab setup and its original folder layout.
+
 Paths to the lab machine are replaced by `<BINSIM_DIR>` and `<STUDY_DIR>`, and the form ID by `<PRACTICE_FORM_ID>`.
 
 **Not included:** the binaural renderer (binsim rs) and the room impulse responses, which are existing lab tools and data; the session logs and ratings (personal data); the test signals.

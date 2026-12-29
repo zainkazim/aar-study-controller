@@ -12,7 +12,8 @@ import shutil
 import sys
 from pathlib import Path
 
-STUDY = Path(__file__).resolve().parent.parent      # doc/UserStudyPretest
+ROOT = Path(__file__).resolve().parent.parent
+STUDY = ROOT / "controller"
 SCRATCH = Path(__file__).resolve().parent / "_output" / "merge_test"
 LOG_ROOT = SCRATCH / "root"
 OUT = SCRATCH / "out"
@@ -44,7 +45,7 @@ ctrl.register_virtual_player = lambda *a, **k: None
 ctrl.start_virtual_from_zero = lambda *a, **k: None
 ctrl.STUDY_LOG_DIRS = {t: LOG_ROOT / "logs" / "study" / t for t in ctrl.STUDY_SESSION_TYPES}
 
-ORDERS = STUDY / "Testdiscussion" / "orders_2block" / "orders_P0001-P0030.csv"
+ORDERS = ROOT / "setup_record" / "orders_P0001-P0036.csv"
 CONDITIONS = [1, 2, 3, 4, 5, 6]
 HP_MAP = ["identity", "dt770_le_16ohm", "mushroom_12k"]
 
@@ -191,6 +192,8 @@ duplicate_json = write_fetched(
 
 # --------------------------------------------------------------- run the merge
 master = load("pretest_master", STUDY / "pretest_master.py")
+# In the lab the order file sat next to the scripts. Here it is in setup_record/.
+master.ACTIVE_PROFILE["orders"] = ROOT / "setup_record" / "orders_P0001-P0036.csv"
 real_load_config = master.load_config
 
 

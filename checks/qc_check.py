@@ -9,10 +9,12 @@ import json
 import importlib.util
 import subprocess
 import sys
+import webbrowser
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-STUDY = Path(__file__).resolve().parent.parent      # doc/UserStudyPretest
+ROOT = Path(__file__).resolve().parent.parent
+STUDY = ROOT / "controller"
 SCRATCH = HERE / "_output" / "merge_test"
 LOG_ROOT = SCRATCH / "root"
 MERGED = SCRATCH / "out_all"
@@ -54,6 +56,8 @@ print(f"  two fetched forms in {responses_dir}")
 
 sys.path.insert(0, str(STUDY))
 master = load("pretest_master", STUDY / "pretest_master.py")
+# In the lab the order file sat next to the scripts. Here it is in setup_record/.
+master.ACTIVE_PROFILE["orders"] = ROOT / "setup_record" / "orders_P0001-P0036.csv"
 real_load_config = master.load_config
 
 
@@ -74,7 +78,7 @@ merge.main(["--all", "--session-type", "mock", "--out", str(MERGED)])
 
 qc = load("pretest_qc_report", STUDY / "pretest_qc_report.py")
 # The regression must be repeatable on Windows; do not open and lock every PNG.
-qc.webbrowser.open = lambda *args, **kwargs: True
+webbrowser.open = lambda *args, **kwargs: True
 qc.master = master
 print("\n=== quality control ===")
 code = qc.main(["--session-type", "mock", "--merged-dir", str(MERGED),
@@ -137,8 +141,10 @@ for group in ("G1_Mushroom", "G2_DT770"):
         check(p.exists() and p.stat().st_size > 5000,
               f"{group}/{name} was drawn",
               str(p.stat().st_size) if p.exists() else "missing")
+# The report sorts these pages into one folder per headphone group.
+PAGES = {p.stem: p for p in (QC / "plots" / "participants").rglob("P*.png")}
 for pid in ("P0007", "P0008"):
-    p = QC / "plots" / "participants" / f"{pid}.png"
+    p = PAGES.get(pid, QC / "missing")
     check(p.exists() and p.stat().st_size > 5000, f"a page for {pid}")
 
 print("\n=== the report ===")
@@ -161,7 +167,7 @@ check((QC / "reviewed_exclusions" / "overall" / "means_by_condition.png").exists
       "a second set of plots is written")
 check("P0007" in report2 and "did not understand the task" in report2,
       "the report names the exclusion and its reason")
-check((QC / "plots" / "participants" / "P0007.png").exists(),
+check("P0007" in PAGES and PAGES["P0007"].exists(),
       "the full dataset plots are still there, unchanged")
 flags2 = list(csv.DictReader((QC / "participant_flags.csv").open(encoding="utf-8")))
 check(any(f["participant"] == "P0007" for f in flags2),
