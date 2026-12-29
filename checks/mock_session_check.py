@@ -13,9 +13,10 @@ import shutil
 import sys
 from pathlib import Path
 
-STUDY = Path(__file__).resolve().parent.parent      # doc/UserStudyPretest
+ROOT = Path(__file__).resolve().parent.parent
+STUDY = ROOT / "controller"
 CTRL = STUDY / "study2.py"
-ORDERS = STUDY / "Testdiscussion" / "orders_2block" / "orders_P0001-P0030.csv"
+ORDERS = ROOT / "setup_record" / "orders_P0001-P0036.csv"
 OUT = Path(__file__).resolve().parent / "_output" / "mock_logs"
 
 failures = []
@@ -296,7 +297,7 @@ check(not prod_log.exists(), "practice did not touch production")
 
 print("\n=== 10. broken inputs are refused ===")
 try:
-    runner("P0031", "mock")
+    runner("P0037", "mock")
     check(False, "an ID outside the approved roster is refused")
 except SystemExit:
     check(True, "an ID outside the approved roster is refused")
