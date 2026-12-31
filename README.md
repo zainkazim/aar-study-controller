@@ -29,7 +29,8 @@ Headphones used for audio augmented reality play virtual sound and also change h
 - **Listeners:** 18 with an open headphone, 18 with a closed headphone. Each rated 24 trials, with reverberation times from 0.4 to 1.8 s, on five questions: externalization, source plausibility, room plausibility, room match, and liking.
 - **Result:** at the longer reverberation times, the closed-headphone group gave fewer high ratings, most clearly for the specific room. Externalization and source plausibility stayed high. The headphones also differed in equalization and gain, so the difference can't be attributed to transparency alone.
 
-## What the code does
+<details><summary><b>What the code does</b></summary>
+
 | Folder | Contents |
 |---|---|
 | `controller/study2.py` | Runs one session: reads the approved trial order, selects the participant group's headphone filter, plays the two familiarization examples, then arms, starts, stops and confirms each trial. Every playback gets its own attempt ID, so interrupted attempts are kept with their reason. The drum distractor and the virtual source start from a machine-timed cue. Production, mock and practice sessions log to separate folders. |
@@ -42,7 +43,10 @@ Headphones used for audio augmented reality play virtual sound and also change h
 | `checks/` | Mock-session and merge checks run before the real sessions |
 | `setup_record/orders_P0001-P0036.csv` | The trial orders used (pseudonymous IDs only) |
 
-## Running the checks
+</details>
+
+<details><summary><b>Running the checks</b></summary>
+
 The three checks run on any Windows computer, without audio, headphones or the renderer. They play whole mock sessions with invented answers and write only to `checks/_output/`.
 ```
 pip install -r requirements.txt
@@ -57,6 +61,8 @@ Paths to the lab machine are replaced by `<BINSIM_DIR>` and `<STUDY_DIR>`, and t
 **Not included:** the binaural renderer (binsim rs) and the room impulse responses, which are existing lab tools and data; the session logs and ratings (personal data); the test signals.
 
 Analysis code for this study: [listening-test-stats](https://github.com/zainkazim/listening-test-stats). Headphone measurement and reverberation-time scripts: [headphone-eq-design](https://github.com/zainkazim/headphone-eq-design).
+
+</details>
 
 ## Copyright
 © 2026 Zain Ali. All rights reserved. The code is shared so it can be read. No license is granted to copy, modify or reuse it without written permission.
